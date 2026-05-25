@@ -1,0 +1,28 @@
+{
+  "name": "@conordobbs/postgres-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for PostgreSQL. Inspect schemas, run safe SELECTs, explain queries, audit slow queries — from Claude Desktop, Cursor, or any MCP-compatible client. Read-only by default; explicit writes opt-in.",
+  "license": "MIT",
+  "author": "Conor Dobbs",
+  "type": "module",
+  "bin": { "postgres-mcp-server": "build/index.js" },
+  "main": "build/index.js",
+  "files": ["build", "README.md", "LICENSE", ".env.example"],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', 0o755)\"",
+    "start": "node build/index.js",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "pg": "^8.13.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": { "node": ">=18" }
+}
